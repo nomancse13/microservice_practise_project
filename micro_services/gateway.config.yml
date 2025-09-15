@@ -1,0 +1,62 @@
+http:
+  port: 5000
+admin:
+  port: 9876
+  host: localhost
+apiEndpoints:
+  # see: http://www.express-gateway.io/docs/configuration/gateway.config.yml/apiEndpoints
+  auth-service:
+    host: "*"
+    paths:
+      - /auth*
+      - /user*
+      - /user-role*
+      - /user-type*
+      - /user-role-feature*
+      - /system-feature*
+  admin-service:
+    host: "*"
+    paths:
+      - /policy*
+      - /service-type*
+      - /store*
+      - /unit*
+      - /fabrication-attribute*
+      - /fabrication-model*
+      - /zone*
+      - /zone-del-charge*
+      - /zone-upazila*
+
+serviceEndpoints:
+  # see: http://www.express-gateway.io/docs/configuration/gateway.config.yml/serviceEndpoints
+  auth-service:
+    url: "http://localhost:5001/"
+  admin-service:
+    url: "http://localhost:5002/"
+
+policies:
+  - basic-auth
+  - cors
+  - expression
+  - key-auth
+  - log
+  - oauth2
+  - proxy
+  - rate-limit
+pipelines:
+  # see: https://www.express-gateway.io/docs/configuration/gateway.config.yml/pipelines
+  auth-service:
+    apiEndpoints:
+      - auth-service
+    policies:
+      - proxy:
+        - action:
+            serviceEndpoint: auth-service
+    
+  admin-service:
+    apiEndpoints:
+      - admin-service
+    policies:
+      - proxy:
+        - action:
+            serviceEndpoint: admin-service

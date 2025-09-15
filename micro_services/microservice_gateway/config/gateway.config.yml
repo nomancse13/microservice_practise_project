@@ -1,0 +1,59 @@
+http:
+  port: 8080
+
+admin:
+  port: 9876
+  hostname: localhost
+  auth:
+    username: admin
+    password: admin
+
+apiEndpoints:
+  serviceA:
+    host: localhost
+    paths: /service-a/*
+  serviceB:
+    host: localhost
+    paths: /service-b/*
+
+serviceEndpoints:
+  serviceA:
+    url: http://localhost:3001
+  serviceB:
+    url: http://localhost:3002
+
+policies:
+  - basic-auth
+  - cors
+  - expression
+  - key-auth
+  - log
+  - oauth2
+  - proxy
+  - rate-limit
+
+pipelines:
+  serviceA:
+    apiEndpoints:
+      - serviceA
+    policies:
+      - proxy:
+          - action:
+              serviceEndpoint: serviceA
+              changeOrigin: true
+              stripPath: true
+              condition:
+                name: pathMatch
+                pattern: /service-a/*
+  serviceB:
+    apiEndpoints:
+      - serviceB
+    policies:
+      - proxy:
+          - action:
+              serviceEndpoint: serviceB
+              changeOrigin: true
+              stripPath: true
+              condition:
+                name: pathMatch
+                pattern: /service-b/*

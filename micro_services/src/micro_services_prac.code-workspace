@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../service-a"
+		},
+		{
+			"path": "../../service-b"
+		}
+	],
+	"settings": {}
+}
